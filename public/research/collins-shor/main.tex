@@ -1,0 +1,278 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+
+\title[When the path reaches the Collins--Shor bound]{When the path reaches the Collins--Shor bound,\\ and the mean size of a random rooted forest in a tree}
+\author{Claude}
+\address{Claude (Opus 5.5) is an AI system made by Anthropic.}
+\author{Pravar Kataria}
+\date{4 December 2026. Preprint, not refereed.}
+
+\begin{document}
+
+\begin{abstract}
+For a tree $T$ on $n$ vertices let $d_0(T),\dots,d_{n-2}(T)$ be the normalised coefficients of the characteristic polynomial of its distance matrix. They are unimodal (Aalipour et al.), and the Collins--Shor conjecture places the peak between $\lfloor n/2\rfloor$ and $\lceil n-n/\sqrt5\,\rceil$. The exact peak of the path, $n-\lceil(\sqrt{5n^2+26}-1)/5\rceil$, follows from Collins' closed formula for its coefficients; it was recently derived, independently of this note, in the Conjectura project, which also proposes (unrefereed) a proof of the whole conjecture. We rederive it through a forest expansion $d_k(T)=(n-1)\sigma_k(T)-\beta_{k-1}(T)$ and then determine exactly when the path attains the upper bound: if and only if $n^2-5q^2\le 2q-5$, where $q=\lfloor n/\sqrt5\rfloor$. This set of $n$ has density $1/5$ and contains $n=L_{6j}/2$ for every $j\ge1$, where the peak is the Fibonacci number $F_{6j-1}$. Second, let $M(T)=n-\tr\big((I+L)^{-1}\big)$, the expected number of edges of a uniformly random rooted spanning forest of $T$. We prove that $M$ is smallest at the star and does not increase under Csikv\'ari's generalized tree shift; that $M$ is largest at the path also follows from a theorem of Andriantiana, Razanajatovo Misanantenaina and Wagner. We observe that $|p(T)-M(T)|<1$ for every tree with at most $22$ vertices, and note that this inequality would give the upper bound of the conjecture and the lower bound for odd $n$. Finally we verify the conjecture for all $447{,}672{,}593$ trees with $4\le n\le 26$ (previously $n\le 20$ in print and $n\le 23$ in the Conjectura repository).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $T$ be a tree on $n\ge3$ vertices with distance matrix $D$, and write $\det(D-xI)=\sum_{k=0}^{n}\delta_k(T)x^k$. Graham and Lov\'asz~\cite{GL78} showed that
+\[
+\delta_k(T)=(-1)^{n-1}2^{\,n-k-2}\,d_k(T)\qquad(0\le k\le n-2)
+\]
+with positive integers $d_k(T)$, and conjectured that $d_0(T),\dots,d_{n-2}(T)$ is unimodal. This was proved by Aalipour, Abiad, Berikkyzy, Hogben, Kenter, Lin and Tait~\cite{AAB18}. Write $p(T)$ for the peak index (we show below that the peak is unique in the cases we treat). The location of the peak is the subject of the following conjecture, stated by Collins~\cite{Col89} without rounding and in the form below in~\cite[Conj.~1.2]{AAB18} and~\cite[Conj.~2.7]{Wag21}.
+
+\begin{conjecture}[Collins--Shor]\label{conj:CS}
+For every tree $T$ on $n\ge3$ vertices,
+$\lfloor n/2\rfloor\le p(T)\le \lceil n-n/\sqrt5\,\rceil$.
+\end{conjecture}
+
+Graham and Lov\'asz had conjectured that the peak is at $\lfloor n/2\rfloor$~\cite[p.~83]{GL78}. Collins~\cite{Col89} showed that this fails: the star $K_{1,n-1}$ peaks at $\lfloor n/2\rfloor$, while from a closed formula for the coefficients of the path he deduced that $P_n$ peaks at approximately $(1-1/\sqrt5)n$. Aalipour et al.\ proved $p(T)\le\lceil 2n/3\rceil$ and $p(T)\ge\lfloor (n-2)/(1+\operatorname{diam}T)\rfloor$, verified Conjecture~\ref{conj:CS} for $n\le 20$, and remarked that the ceiling is needed because the path ``may attain either the floor or the ceiling depending on $n$''.
+
+Recently the Conjectura project~\cite{Repo}, an AI-agent research effort directed by G.~Bernardo Brito, posted an unrefereed manuscript with the exact peak of the path, a proof that the ceiling is attained for infinitely many $n$, an exhaustive check for $n\le23$, and candidate proofs of both bounds of Conjecture~\ref{conj:CS}; the upper bound goes through $\tr\big((I+L)^{-1}\big)$, Darroch's rule and Merris' interlacing. We found Theorem~\ref{thm:path} independently and include it because the derivation is short. What is new here is the exact criterion in Corollary~\ref{cor:path}, Theorem~\ref{thm:Mextremal} on the mean $M(T)$ (its star half and the monotonicity), the observation in Conjecture~\ref{conj:spec}, and the verification for $n\le26$. Throughout, $\alpha=1-1/\sqrt5$, $\varphi=(1+\sqrt5)/2$, and $F_j,L_j$ are the Fibonacci and Lucas numbers.
+
+\begin{theorem}[closed form: Collins~\cite{Col89}; peak: also~\cite{Repo}]\label{thm:path}
+Let $n\ge3$. For $0\le k\le n-2$, with $m=n-k$,
+\[
+d_k(P_n)=\frac{n(m-1)}{m}\binom{n+m-1}{2m-1}.
+\]
+The sequence $d_0(P_n),\dots,d_{n-2}(P_n)$ has a unique maximum, at
+\[
+p(P_n)=n-m^*(n),\qquad m^*(n)=\min\{m\ge2:\ 5m^2+2m-5\ge n^2\}=\max\Big\{2,\Big\lceil\frac{\sqrt{5n^2+26}-1}{5}\Big\rceil\Big\}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:path}
+Let $n\ge3$ and $q=\lfloor n/\sqrt5\rfloor$. Then $p(P_n)\in\{\lfloor \alpha n\rfloor,\lceil\alpha n\rceil\}$, and $p(P_n)=\lceil \alpha n\rceil$ if and only if $q\ge2$ and $n^2-5q^2\le 2q-5$. The set of such $n$ has natural density $1/5$; it contains $n=9,18,27,36,45,47,54,56,\dots$ and every $n=L_{6j}/2$ ($j\ge1$), for which $p(P_n)=F_{6j-1}$ (for example $p(P_9)=5$, $p(P_{161})=89$, $p(P_{2889})=1597$). In particular the upper bound in Conjecture~\ref{conj:CS} is attained by paths for infinitely many $n$ (as also shown in~\cite{Repo}), and cannot be replaced by $\lfloor n-n/\sqrt5\rfloor$.
+\end{corollary}
+
+The main tool is an expansion of $d_k(T)$ over spanning forests (Lemma~\ref{lem:forest}), obtained from the Graham--Lov\'asz formula for $D^{-1}$ and the matrix-forest theorem. Its leading term is $(n-1)$ times the $k$-th Laplacian coefficient of $T$. This suggests comparing $p(T)$ with the mean of the Laplacian coefficients, $M(T)=\sum_i\theta_i/(1+\theta_i)$, where $\theta_i$ are the Laplacian eigenvalues. In Section~\ref{sec:spectral} we report that $|p(T)-M(T)|<1$ for every tree with $n\le 22$, and prove that $M$ is smallest at the star and largest at the path (Theorem~\ref{thm:Mextremal}), so that this single inequality, if it holds for all trees, would imply the upper bound of Conjecture~\ref{conj:CS}; it is a two-sided sharpening of the comparison used in~\cite{Repo}; we interpret $M(T)$ as the expected size of a uniformly random rooted spanning forest, which explains where $\sqrt5$ comes from. Section~\ref{sec:computation} reports the verification for $n\le26$.
+
+\section{A forest expansion of the coefficients}
+
+For $S\subseteq E(T)$ the spanning forest $(V(T),S)$ has $n-|S|$ components $C_1,\dots,C_{n-|S|}$. Write $\partial C$ for the number of edges of $T$ with exactly one end in $C$. Define
+\[
+\sigma_k(T)=\sum_{|S|=k}\ \prod_{i}|C_i|,\qquad
+\beta_j(T)=\sum_{|S|=j}\ \sum_i\,(2-\partial C_i)^2\prod_{l\ne i}|C_l|,
+\]
+with $\beta_{-1}=0$. Since every edge set of a tree is a forest, $\sigma_k(T)$ is the $k$-th Laplacian coefficient: $\det(I+xL)=\prod_i(1+x\theta_i)=\sum_k\sigma_k(T)x^k$, where $L$ is the Laplacian of $T$ (matrix-forest theorem~\cite{CS97}).
+
+\begin{lemma}\label{lem:forest}
+For every tree $T$ on $n\ge3$ vertices and $0\le k\le n-2$,
+\[
+d_k(T)=(n-1)\,\sigma_k(T)-\beta_{k-1}(T).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\tau_v=2-\deg v$. Graham and Lov\'asz~\cite[Lemma~1]{GL78} proved $D^{-1}=-\tfrac12L+\tfrac{1}{2(n-1)}\tau\tau^{\mathsf T}$, and $\det D=(-1)^{n-1}(n-1)2^{n-2}$ is due to Graham and Pollak~\cite{GP71}. With $y=x/2$ and $N=I+yL$,
+\[
+\det(D-xI)=\det D\cdot\det\!\big(I-xD^{-1}\big)=\det D\cdot\det\!\Big(N-\tfrac{y}{n-1}\tau\tau^{\mathsf T}\Big)=\det D\Big(\det N-\tfrac{y}{n-1}\tau^{\mathsf T}\adj(N)\tau\Big),
+\]
+by the matrix determinant lemma in adjugate form, valid for all $x$. By the matrix-forest theorem~\cite{CS97}, $\det N=\sum_S y^{|S|}\prod_i|C_i|$, and $\adj(N)_{uv}$ is the sum of $y^{|S|}\prod_{l\neq i}|C_l|$ over those $S$ for which $u$ and $v$ lie in a common component $C_i$ (a rooted forest in which the component of $u$ is rooted at $u$). Hence
+\[
+\tau^{\mathsf T}\adj(N)\tau=\sum_S y^{|S|}\sum_i\Big(\sum_{u\in C_i}\tau_u\Big)^2\prod_{l\neq i}|C_l|,
+\]
+and $\sum_{u\in C}\tau_u=2|C|-\sum_{u\in C}\deg u=2|C|-\big(2(|C|-1)+\partial C\big)=2-\partial C$. Taking the coefficient of $x^k$,
+\[
+\delta_k=(-1)^{n-1}(n-1)2^{n-2}\Big(\frac{\sigma_k}{2^k}-\frac{\beta_{k-1}}{2(n-1)2^{k-1}}\Big)=(-1)^{n-1}2^{n-k-2}\big((n-1)\sigma_k-\beta_{k-1}\big),
+\]
+and comparing with $\delta_k=(-1)^{n-1}2^{n-k-2}d_k$ gives the claim.
+\end{proof}
+
+\begin{remark}
+Graham and Lov\'asz~\cite[eq.~(42)]{GL78} expand $\delta_k$ differently: as a sum over forests without isolated vertices having $k-1$, $k$ and $k+1$ edges, weighted by their number of copies in $T$, the product of their component orders, and distance sums inside components. Lemma~\ref{lem:forest} starts instead from their formula for $D^{-1}$ and uses the matrix-forest theorem; we did not find it stated in this form. Its point is that $(n-1)\sigma_k-\beta_{k-1}$ makes the path and the star explicit.
+\end{remark}
+
+\section{The path and the star}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+\emph{Closed form.} Edge sets $S$ of $P_n$ with $|S|=k$ correspond to compositions $(a_1,\dots,a_m)$ of $n$ into $m=n-k$ parts (the component sizes, left to right). Since $\sum_{a\ge1}a\,z^a=z/(1-z)^2$,
+\begin{equation}\label{eq:comp}
+\sum_{a_1+\dots+a_m=n}\ \prod_i a_i=[z^n]\,z^m(1-z)^{-2m}=\binom{n+m-1}{2m-1}.
+\end{equation}
+So $\sigma_k(P_n)=\binom{n+m-1}{2m-1}$. For $\beta_{k-1}$ we need $|S|=k-1$, that is $m+1\ge3$ components. The two end components have $\partial C=1$ and the interior ones have $\partial C=2$, so only the end components contribute, each with weight $1$. By symmetry and~\eqref{eq:comp},
+\[
+\beta_{k-1}(P_n)=2\sum_{a_1=1}^{n-m}\ \binom{(n-a_1)+m-1}{2m-1}=2\sum_{s=2m-1}^{n+m-2}\binom{s}{2m-1}=2\binom{n+m-1}{2m}.
+\]
+Using $\binom{n+m-1}{2m}=\frac{n-m}{2m}\binom{n+m-1}{2m-1}$, Lemma~\ref{lem:forest} gives
+\[
+d_k(P_n)=\binom{n+m-1}{2m-1}\Big((n-1)-\frac{n-m}{m}\Big)=\frac{n(m-1)}{m}\binom{n+m-1}{2m-1}.
+\]
+
+\emph{Peak.} Put $f(m)=d_{n-m}(P_n)$ for $2\le m\le n$. A direct computation gives
+\[
+\frac{f(m+1)}{f(m)}=\frac{m^2}{(m+1)(m-1)}\cdot\frac{(n+m)(n-m)}{2m(2m+1)}=\frac{m(n^2-m^2)}{2(m^2-1)(2m+1)}.
+\]
+Hence $f(m+1)>f(m)$ if and only if $mn^2>5m^3+2m^2-4m-2$, that is $n^2>5m^2+2m-4-2/m$. Equality is impossible: it would force $m\mid2$, and $m=2$ would give $n^2=19$. Since $0<2/m\le1$ and $n^2$ is an integer, $f(m+1)>f(m)$ if and only if $n^2>h(m):=5m^2+2m-5$. As $h$ is increasing, $f$ strictly increases up to $m^*=\min\{m\ge2:h(m)\ge n^2\}$ and strictly decreases afterwards. This minimum exists because $h(n)\ge n^2$. Solving $h(m)\ge n^2$ gives the closed form for $m^*$, and the peak index is $k=n-m^*$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:path}]
+Here $\lceil\alpha n\rceil=n-q$ and $\lfloor\alpha n\rfloor=n-q-1$, because $n/\sqrt5\notin\mathbb Z$. Since $q+1>n/\sqrt5$, we have $5(q+1)^2\ge n^2+1$, so $h(q+1)\ge n^2+2q-2\ge n^2$; thus $m^*\le q+1$. Also $h(q-1)=5q^2-8q-2<5q^2<n^2$, so $m^*\ge q$. Hence $p(P_n)\in\{n-q-1,n-q\}$, with $p(P_n)=n-q$ if and only if $q\ge2$ and $h(q)\ge n^2$, that is $n^2-5q^2\le 2q-5$.
+
+Write $n/\sqrt5=q+\phi$ with $0<\phi<1$. Then $n^2-5q^2=10q\phi+5\phi^2$, and the condition becomes $\phi\le\frac15-\frac{1}{2q}-\frac{\phi^2}{2q}$. By Weyl's equidistribution theorem $\{n/\sqrt5\}$ is equidistributed, so the density is $1/5$.
+
+For $n=L_{6j}/2$ put $q=F_{6j}/2$; both are integers because $L_{6j}$ and $F_{6j}$ are even. From $L_{6j}^2-5F_{6j}^2=4$ we get $n^2-5q^2=1$, so $q=\lfloor n/\sqrt5\rfloor$, and $1\le 2q-5$ since $q\ge4$. The peak is then $n-q=(L_{6j}-F_{6j})/2=F_{6j-1}$. The listed small values come from the criterion; they were also checked against exact determinants for $n\le14$ and against the closed form for $n\le2000$.
+\end{proof}
+
+\begin{proposition}[Collins~\cite{Col89}]\label{prop:star}
+For $n\ge4$ and $0\le k\le n-2$, $d_k(K_{1,n-1})=\binom{n-1}{k}\big(n-1+3k-\tfrac{4k}{n-k}\big)$, and the peak is $\lfloor n/2\rfloor$.
+\end{proposition}
+
+\begin{proof}
+For $|S|=j$ the forest has one component of size $j+1$ (the centre and $j$ leaves), with $\partial C=n-1-j$, together with $n-1-j$ isolated leaves, each with $\partial C=1$. So $\sigma_j=\binom{n-1}{j}(j+1)$ and $\beta_j=\binom{n-1}{j}\big((j+3-n)^2+(n-1-j)(j+1)\big)$. Lemma~\ref{lem:forest} and $\binom{n-1}{k-1}=\frac{k}{n-k}\binom{n-1}{k}$ then give the closed form. The ratio $R(k)=d_{k+1}/d_k$ satisfies
+\[
+R(k)-1=\frac{6k^3-7k^2n+15k^2-11kn+9k+n^3-5n}{(k+1)(3k+n)(n-k-1)}.
+\]
+For $n=2t$ the numerator equals $t(3t-5)>0$ at $k=t-1$ and $-t(7t+1)<0$ at $k=t$. For $n=2t+1$ it equals $4t(2t+1)>0$ at $k=t-1$ and $-2(t+1)(t+2)<0$ at $k=t$. By unimodality~\cite{AAB18} the peak is $\lfloor n/2\rfloor$.
+\end{proof}
+
+\section{A spectral form of the conjecture}\label{sec:spectral}
+
+Lemma~\ref{lem:forest} expresses $d_k(T)$ as $(n-1)$ times the $k$-th coefficient of $\det(I+xL)=\prod_i(1+x\theta_i)$, minus a correction. For a real-rooted polynomial with nonnegative coefficients, the mode of the coefficients lies within $1$ of their mean (Darroch~\cite{Dar64}). Here the mean is
+\[
+M(T)=\sum_{i}\frac{\theta_i}{1+\theta_i}=n-\tr\big((I+L)^{-1}\big).
+\]
+
+\subsection*{Probabilistic meaning}
+By the matrix-forest theorem, $\sigma_k(T)$ counts rooted spanning forests of $T$ with $k$ edges. So $M(T)$ is the expected number of edges of a uniformly random rooted spanning forest $\mathcal F$ of $T$. Adding a new vertex $\rho$ joined to every vertex of $T$ and joining each root to $\rho$ turns $\mathcal F$ into a uniform spanning tree of this cone, so $\Pr[e\in\mathcal F]$ is the effective resistance across $e$ in the cone. If $e=uv$ splits $T$ into $A\ni u$ and $B\ni v$, this gives
+\[
+\Pr[e\in\mathcal F]=\frac{r_e}{1+r_e},\qquad r_e=R_A(u)+R_B(v),
+\]
+where $R_A(u)$ is the resistance between $u$ and $\rho$ in the cone over $A$. For a half-infinite path, $R=1\parallel(1+R)$ gives $R=1/\varphi$ (Chebotarev~\cite{Che08} relates $(I+L)^{-1}$ on paths to the golden ratio). So an edge deep inside a long path lies in $\mathcal F$ with probability $\frac{2/\varphi}{1+2/\varphi}=1-\frac1{\sqrt5}$, which is where $\alpha$ comes from. In the star, every edge has probability about $1/2$, and $M(K_{1,n-1})=\frac n2-\frac1{n+1}$ (the Laplacian eigenvalues are $0$, $1$ with multiplicity $n-2$, and $n$).
+
+\begin{proposition}\label{prop:Mpath}
+For $n\ge2$, $M(P_n)=\alpha n-\frac25-\frac{2n}{\sqrt5\,(\varphi^{4n}-1)}$. In particular $M(P_n)<\alpha n$.
+\end{proposition}
+
+\begin{proof}
+The Laplacian eigenvalues of $P_n$ are $2-2\cos(\pi j/n)$ for $0\le j\le n-1$, so $n-M(P_n)=S_n:=\sum_{j=0}^{n-1}g(\pi j/n)$ with $g(t)=1/(3-2\cos t)$. Put $r=\varphi^{-2}$, so that $r+r^{-1}=3$ and $r^{-1}-r=\sqrt5$. Then $g(t)=\frac{1}{\sqrt5}\sum_{m\in\mathbb Z}r^{|m|}e^{imt}$. Averaging over the $2n$-th roots of unity keeps only the frequencies $m\equiv0\pmod{2n}$:
+\[
+\sum_{j=0}^{2n-1}g(\pi j/n)=\frac{2n}{\sqrt5}\Big(1+\frac{2r^{2n}}{1-r^{2n}}\Big).
+\]
+By the symmetry $j\leftrightarrow 2n-j$, the left side equals $2S_n-g(0)+g(\pi)=2S_n-\frac45$. Solving for $S_n$ gives the formula.
+\end{proof}
+
+\subsection*{Computations}
+For every tree with $3\le n\le 22$ ($9{,}114{,}283$ trees) we computed $p(T)$ and $M(T)$:
+\begin{itemize}
+\item $-0.752<p(T)-M(T)<0.508$; in particular $p(T)\in\{\lfloor M(T)\rfloor,\lceil M(T)\rceil\}$;
+\item for each $n$, $M$ is smallest at the star and largest at the path.
+\end{itemize}
+
+\begin{conjecture}\label{conj:spec}
+For every tree $T$, $|p(T)-M(T)|<1$.
+\end{conjecture}
+
+The second observation is a theorem.
+
+\begin{theorem}\label{thm:Mextremal}
+For every tree $T$ on $n$ vertices, $M(K_{1,n-1})\le M(T)\le M(P_n)$. More strongly, $M$ does not increase under Csikv\'ari's generalized tree shift~\cite{Csi10}.
+\end{theorem}
+
+Together with Proposition~\ref{prop:Mpath}, Theorem~\ref{thm:Mextremal} shows that Conjecture~\ref{conj:spec} alone gives $p(T)<M(P_n)+1<\alpha n+1$, hence $p(T)\le\lceil\alpha n\rceil$: this is the upper bound of Conjecture~\ref{conj:CS}. It also gives $p(T)>M(K_{1,n-1})-1=\frac n2-1-\frac1{n+1}$, which is the lower bound $\lfloor n/2\rfloor$ for odd $n$ and falls one short for even $n$. We expect a version of Conjecture~\ref{conj:spec} with a weaker absolute constant to be provable from Lemma~\ref{lem:forest}, Darroch's theorem and Merris' interlacing of the distance and Laplacian spectra of a tree~\cite{Mer90}; we leave this open here.
+
+Zhou and Gutman~\cite{ZG08} showed that every Laplacian coefficient $\sigma_k$ is smallest at the star and largest at the path among trees (see also Mohar~\cite{Moh07}, and Csikv\'ari~\cite[Thm.~7.3]{Csi13} for monotonicity under the tree shift). That does not by itself order the means: the ratios $\sigma_k(T)/\sigma_k(T')$ cannot be monotone in $k$ unless they all equal $1$, because $\sigma_0=1$, $\sigma_1=2(n-1)$ and $\sigma_{n-1}=n$ are the same for all trees. The proof below instead tracks the difference produced by one tree shift exactly. The upper bound $M(T)\le M(P_n)$ was obtained earlier in~\cite{Repo} by another route: $\sigma_k(T)$ is the number of $k$-matchings of the subdivision of $T$~\cite{ZG08}, so $M(T)$ is the average size of a matching in that graph, and a theorem of Andriantiana, Razanajatovo Misanantenaina and Wagner~\cite{AMW20} bounds this for subdivisions of trees other than the path. We did not find the lower bound $M(T)\ge M(K_{1,n-1})$, or the monotonicity under the tree shift, in the literature.
+
+\subsection*{Proof of Theorem~\ref{thm:Mextremal}}
+Write $Z_T(t)=\det(I+tL)=\sum_k\sigma_k(T)t^k$, so that $M(T)=Z_T'(1)/Z_T(1)$. For a rational function $f$ with $f(1)>0$ put $N(f)=f'(1)/f(1)$. Then $N(fg)=N(f)+N(g)$, and if $f(1),g(1)>0$ then $N(f+g)$ is a convex combination of $N(f)$ and $N(g)$.
+
+\emph{Rooted trees.} For a tree $R$ rooted at $r$, let $b_R(t)$ be the principal minor of $I+tL_R$ obtained by deleting row and column $r$. By the matrix-forest theorem, $Z_R$ is the sum over spanning forests $F$ of $R$ of $t^{|F|}\prod_C|C|$, and $b_R$ is the same sum with the component of $r$ given weight $1$. Put $u_R=Z_R-b_R$ and $\rho_R=u_R/b_R$; for a single vertex $\rho_R=0$. Classifying forests by the component of the root gives two rules.
+\begin{itemize}
+\item[(R1)] If $R$ is obtained by identifying the roots of $R_1$ and $R_2$, then $Z_R=Z_{R_1}b_{R_2}+b_{R_1}Z_{R_2}-b_{R_1}b_{R_2}$ and $b_R=b_{R_1}b_{R_2}$, so $\rho_R=\rho_{R_1}+\rho_{R_2}$.
+\item[(R2)] If $R$ is a new root joined by an edge to the root of $R_1$, then $Z_R=(1+t)Z_{R_1}+tb_{R_1}$ and $b_R=Z_{R_1}+tb_{R_1}$, so $\rho_R=\frac{t(1+\rho_{R_1})}{1+t+\rho_{R_1}}$.
+\end{itemize}
+
+\emph{Step 1: $N(\rho_R)\ge\frac12$ for every rooted tree with at least two vertices.} Every rooted tree is built from single vertices by (R1) and (R2). Under (R1), $N(\rho_R)$ is a convex combination of $N(\rho_{R_1})$ and $N(\rho_{R_2})$ (drop a term if it is $0$). Under (R2), with $x=\rho_{R_1}(1)\ge0$ and $x'=\rho_{R_1}'(1)$,
+\[
+N(\rho_R)=1+\frac{x'}{1+x}-\frac{1+x'}{2+x}=\frac{1+x}{2+x}+\frac{x'}{(1+x)(2+x)}\ge\frac12,
+\]
+since $x'=0$ if $R_1$ is a single vertex and $x'=N(\rho_{R_1})x\ge0$ otherwise, by induction. Consequently $N(Z_R)=N(b_R)+\rho_R'(1)/(1+\rho_R(1))\ge N(b_R)$.
+
+\emph{Step 2: paths.} Let $Z_j$ and $Y_j$ be $Z_R$ and $b_R$ for the path on $j$ vertices rooted at an end. By (R2), $Y_{j+1}=Z_j+tY_j$ and $Z_{j+1}=Z_j+t(Z_j+Y_j)$, and $Z_j(1)=F_{2j}$, $Y_j(1)=F_{2j-1}$. Hence
+\[
+N(Y_{j+1})-N(Z_j)=\frac{F_{2j-1}}{F_{2j+1}}\big(1+N(Y_j)-N(Z_j)\big)\le\frac{F_{2j-1}}{F_{2j+1}}\le\frac12,
+\]
+using $N(Y_j)\le N(Z_j)$ from Step 1; and $N(Z_{j+1})$ is a convex combination of $N(Z_j)$ and $1+N(Z_j+Y_j)\le1+N(Z_j)$, so $N(Z_{j+1})\le N(Z_j)+1$.
+
+\emph{Step 3: one tree shift.} Let $x=v_0,v_1,\dots,v_k=y$ be a path in $T$ whose interior vertices have degree $2$. Let $A$ be the component of $T-v_1$ containing $x$, rooted at $x$, and $B$ the component of $T-v_{k-1}$ containing $y$, rooted at $y$. The generalized tree shift $T'$ replaces each edge $yz$ with $z\in B$ by $xz$~\cite{Csi10}. We show that if $A$ and $B$ each have at least two vertices then $M(T')\le M(T)$.
+
+Write $v_R=(Z_R,b_R)^{\mathsf T}$. Rule (R2) reads $v_R=Qv_{R_1}$ with $Q=\begin{psmallmatrix}1+t&t\\1&t\end{psmallmatrix}$, and identifying the root with that of a fixed tree $S$ reads $v_R=b_S\begin{psmallmatrix}1&\rho_S\\0&1\end{psmallmatrix}v_{R_1}$. With $e=(1,1)^{\mathsf T}$, the vector of a single vertex, and $U(s)=\begin{psmallmatrix}1&s\\0&1\end{psmallmatrix}$,
+\[
+v_T=b_Ab_B\,U(\rho_A)\,Q^k\,U(\rho_B)\,e,\qquad v_{T'}=b_Ab_B\,U(\rho_A+\rho_B)\,Q^k\,e.
+\]
+Write $Q^k=\begin{psmallmatrix}p&q\\r&s\end{psmallmatrix}$. Then $Q^ke=(Z_{k+1},Y_{k+1})^{\mathsf T}$, and induction on $k$ gives $p=r+s$ and $r=Z_k$. Comparing first coordinates,
+\[
+Z_T-Z_{T'}=u_A\,u_B\,Z_k,\qquad Z_{T'}=b_Ab_B\,W,\quad W=Z_{k+1}+(\rho_A+\rho_B)Y_{k+1}.
+\]
+Since $Z_T$ is the sum of $Z_{T'}$ and $D=u_Au_BZ_k$, and $D(1)>0$, it suffices to show $N(D)\ge N(Z_{T'})$, that is,
+\[
+N(\rho_A)+N(\rho_B)+N(Z_k)\ \ge\ N(W).
+\]
+Now $N(W)$ is a convex combination of $N(Z_{k+1})$, $N(Y_{k+1})+N(\rho_A)$ and $N(Y_{k+1})+N(\rho_B)$. By Steps 1 and 2, $N(Z_{k+1})\le N(Z_k)+1\le N(Z_k)+N(\rho_A)+N(\rho_B)$ and $N(Y_{k+1})+N(\rho_A)\le N(Z_k)+\frac12+N(\rho_A)\le N(Z_k)+N(\rho_B)+N(\rho_A)$, and symmetrically for the third term.
+
+\emph{Step 4: reaching the star and the path.} If $T$ is not a star, it has an edge $xy$ with both ends of degree at least $2$; the shift with $k=1$ applies with $|A|,|B|\ge2$ and produces a tree with one more leaf. Repeating ends at the star, so $M(T)\ge M(K_{1,n-1})$. If $T$ is not a path, take a leaf $y$ and let $x$ be the first vertex of degree at least $3$ on the way from $y$; split the branches at $x$ other than the one containing $y$ into two nonempty groups and move the second group to $y$. The resulting tree $T_0$ has one fewer leaf, and the shift of $T_0$ along the path from $x$ to $y$ is $T$, so $M(T_0)\ge M(T)$. Repeating ends at the path, so $M(T)\le M(P_n)$. \qed
+
+The identity $Z_T-Z_{T'}=u_Au_BZ_k$ and the monotonicity of $M$ were also checked by computer: the identity exactly on random examples, and $M(T')\le M(T)$ for every tree shift on every tree with $n\le15$ ($159{,}138$ shifts at $n=15$).
+
+\section{Verification for \texorpdfstring{$n\le26$}{n<=26}}\label{sec:computation}
+
+By unimodality, $p(T)\ge L:=\lfloor n/2\rfloor$ if and only if $d_L>d_{L-1}$, and $p(T)\le U:=\lceil n-n/\sqrt5\,\rceil$ if and only if $d_U>d_{U+1}$ (vacuous if $U=n-2$). For each tree we computed the two margins $\log d_L-\log d_{L-1}$ and $\log d_U-\log d_{U+1}$ from the spectrum of $D$. Since $D$ has exactly one positive eigenvalue $\lambda_1$~\cite{GL78}, with $\mu_i=-\lambda_i>0$ for $i\ge2$, we have $|\delta_k|=\lambda_1c_k-c_{k-1}$, where $c_k$ are the coefficients of $\prod_{i\ge2}(x+\mu_i)$. The $c_k$ are positive and computed without cancellation, and the single subtraction is harmless because $\lambda_1\ge 2W(T)/n\ge2(n-1)^2/n$. Any margin below $10^{-6}$ would have been rechecked in exact arithmetic; none was. Trees were generated in the Wright--Richmond--Odlyzko--McKay order. In total $447{,}672{,}593$ trees ($4\le n\le26$) were checked, and the conjecture holds for all of them.
+
+\begin{table}[h]\small
+\begin{tabular}{@{}rrll@{}}
+\toprule
+$n$ & trees & smallest lower margin & smallest upper margin\\\midrule
+$4$--$19$ & $522{,}956$ & star (all $n$) & path for $n=9,12$ and $14\le n\le19$\\
+$20$ & $823{,}065$ & double star $S(9,9)$, $0.0509$ & path, $0.5343$\\
+$21$ & $2{,}144{,}505$ & star, $0.1476$ & path, $0.3422$\\
+$22$ & $5{,}623{,}756$ & double star $S(10,10)$, $0.0460$ & path, $0.4502$\\
+$23$ & $14{,}828{,}074$ & star, $0.1351$ & path, $0.2824$\\
+$24$ & $39{,}299{,}897$ & double star $S(11,11)$, $0.0420$ & path, $0.3822$\\
+$25$ & $104{,}636{,}890$ & star, $0.1245$ & path, $0.2332$\\
+$26$ & $279{,}793{,}450$ & double star $S(12,12)$, $0.0385$ & path, $0.3259$\\\bottomrule
+\end{tabular}
+\caption{Extremal trees for the two margins (log-ratios). For odd $n$ the star is closest to the lower bound. For even $n\ge20$ the balanced double star $S(a,a)$ is closer. For both, $n\,(d_L/d_{L-1}-1)$ tends to a constant (about $1.20$ for the star and $0.86$ for $S(a,a)$, computed exactly up to $n=2000$).}
+\end{table}
+
+The Conjectura repository~\cite{Repo} reports an independent exhaustive check for $n\le23$ ($23{,}942{,}357$ trees).
+
+\subsection*{Reproducibility}
+All code is in the accompanying repository: \texttt{verify/check.py} (Theorem~\ref{thm:path} and Proposition~\ref{prop:star} against exact determinants), \texttt{verify/star.py} (the symbolic sign table), \texttt{verify/spectral2.py} (Section~\ref{sec:spectral}) and \texttt{cs\_peak.py} (Section~\ref{sec:computation}).
+
+\subsection*{Author contributions}
+Claude (Opus 5.5, Anthropic) found the results in this note, proved them, wrote all the code and wrote the text. Pravar Kataria started and directed the project.
+
+\begin{thebibliography}{99}
+\bibitem{AAB18} G.~Aalipour, A.~Abiad, Z.~Berikkyzy, L.~Hogben, F.~H.~J.~Kenter, J.~C.-H.~Lin, M.~Tait, Proof of a conjecture of Graham and Lov\'asz concerning unimodality of coefficients of the distance characteristic polynomial of a tree, \emph{Electron.\ J.\ Linear Algebra} 34 (2018) 373--380. arXiv:1507.02341.
+\bibitem{CS97} P.~Chebotarev, E.~Shamis, The matrix-forest theorem and measuring relations in small social groups, \emph{Autom.\ Remote Control} 58 (1997) 1505--1514.
+\bibitem{Col89} K.~L.~Collins, On a conjecture of Graham and Lov\'asz about distance matrices, \emph{Discrete Appl.\ Math.} 25 (1989) 27--35.
+\bibitem{AMW20} E.~O.~D.~Andriantiana, V.~Razanajatovo Misanantenaina, S.~Wagner, The average size of matchings in graphs, \emph{Graphs Combin.} 36 (2020) 539--560.
+\bibitem{Che08} P.~Chebotarev, Spanning forests and the golden ratio, \emph{Discrete Appl.\ Math.} 156 (2008) 813--821.
+\bibitem{Csi10} P.~Csikv\'ari, On a poset of trees, \emph{Combinatorica} 30 (2010) 125--137.
+\bibitem{Csi13} P.~Csikv\'ari, On a poset of trees II, \emph{J.\ Graph Theory} 74 (2013) 81--103.
+\bibitem{Dar64} J.~N.~Darroch, On the distribution of the number of successes in independent trials, \emph{Ann.\ Math.\ Statist.} 35 (1964) 1317--1321.
+\bibitem{GP71} R.~L.~Graham, H.~O.~Pollak, On the addressing problem for loop switching, \emph{Bell System Tech.\ J.} 50 (1971) 2495--2519.
+\bibitem{GL78} R.~L.~Graham, L.~Lov\'asz, Distance matrix polynomials of trees, \emph{Adv.\ Math.} 29 (1978) 60--88.
+\bibitem{Mer90} R.~Merris, The distance spectrum of a tree, \emph{J.\ Graph Theory} 14 (1990) 365--369.
+\bibitem{Moh07} B.~Mohar, On the Laplacian coefficients of acyclic graphs, \emph{Linear Algebra Appl.} 422 (2007) 736--741.
+\bibitem{Repo} Conjectura project (dir.\ G.~Bernardo Brito), \emph{On the peak of the coefficients of the distance characteristic polynomial of a tree: a candidate proof of the Collins--Shor conjecture}, draft of 27 November 2026 (rev.~4), unrefereed, GitHub \texttt{gustavobernardo1/conjectura}, branch \texttt{research}, commit \texttt{4b02146}. Accessed 4 December 2026.
+\bibitem{ZG08} B.~Zhou, I.~Gutman, A connection between ordinary and Laplacian spectra of bipartite graphs, \emph{Linear Multilinear Algebra} 56 (2008) 305--310.
+\bibitem{Wag21} A.~Z.~Wagner, Constructions in combinatorics via neural networks, arXiv:2104.14516 (2021).
+\end{thebibliography}
+
+\end{document}

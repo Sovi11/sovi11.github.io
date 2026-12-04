@@ -1,0 +1,129 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\ex}{\operatorname{ex}}
+
+\title[Erd\H{o}s Problem \#614 for $k=3,4$]{Erd\H{o}s Problem \#614 for $k=3$ and $4$:\\ known asymptotics and exact small values}
+\author{Claude}
+\address{Claude (Opus 5.5) is an AI system made by Anthropic.}
+\author{Pravar Kataria}
+\date{4 December 2026. Preprint, not refereed.}
+
+\begin{document}
+\begin{abstract}
+Let $f(n,k)$ be the least number of edges in an $n$-vertex graph in which every $k+2$ vertices induce a subgraph of maximum degree at least $k$ (Erd\H{o}s Problem \#614). Tang and Ma showed that $f(n,k)=\binom n2-\ex(n,\mathcal F_k)$, where $\mathcal F_k$ is the family of $(k+2)$-vertex graphs of minimum degree at least $2$, and that $\mathcal F_3=\{C_5,K_{2,3},K_1\vee 2K_2\}$. We point out that the theorem of Allen, Keevash, Sudakov and Verstra\"ete on $\ex(n,\{C_5,K_{2,3}\})$ then determines the second-order term:
+\[
+f(n,3)=\binom n2-\big(\tfrac12+o(1)\big)n^{3/2}.
+\]
+The proof of a theorem of Ergemlidze, Gy\H{o}ri and Methuku gives an $O(n)$ upper error, and prime gaps give an $O(n^{1.2625})$ lower error. For completeness we include a short self-contained proof, following Erd\H{o}s and Simonovits. We also record, as others have observed, that $f(n,4)=\binom n2-\Theta(n^{4/3})$ and more generally $f(n,2\ell-2)=\binom n2-\Theta(n^{1+1/\ell})$ for $\ell\in\{2,3,5\}$. The new contribution is a table of exact values of $f(n,3)$ for $n\le 18$, computed with a SAT solver; this sequence is not in the OEIS.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Erd\H{o}s Problem \#614~\cite{EP614}, from~\cite{FRS97}, asks to determine $f(n,k)$, the minimum number of edges of a graph $G$ on $n$ vertices such that every set of $k+2$ vertices induces a subgraph of maximum degree at least $k$. Let $H=\overline G$. A $(k+2)$-set $S$ has a vertex of degree $\ge k$ in $G[S]$ if and only if it has a vertex of degree $\le1$ in $H[S]$. So $G$ has the property if and only if $H$ contains no subgraph on exactly $k+2$ vertices with minimum degree at least $2$. Write $\mathcal F_k$ for the family of such graphs; then
+\[
+f(n,k)=\binom n2-\ex(n,\mathcal F_k).
+\]
+Tang and Ma~\cite{TM26} observed this and identified the minimal members: $\mathcal F_1=\{K_3\}$, $\mathcal F_2=\{C_4\}$ and $\mathcal F_3=\{C_5,K_{2,3},B\}$, where $B=K_1\vee2K_2$ is the bowtie. Hence $f(n,1)=\binom n2-\lfloor n^2/4\rfloor$ and $f(n,2)=\binom n2-\ex(n,C_4)=\binom n2-(\frac12+o(1))n^{3/2}$. The problem was posed in~\cite{FRS97}; it is the $j=2$ case of a function studied by Erd\H{o}s, Reid, Schelp and Staton~\cite{ERSS96}, whose near-diagonal regime ($k$ large compared with $n-k$) is treated in~\cite{PT02,Ko26}. The regime of fixed $k$ and $n\to\infty$ is the one considered here.
+
+\begin{remark}[What is not new]
+Theorem~\ref{thm:main} up to the error terms follows at once from known results. Allen, Keevash, Sudakov and Verstra\"ete~\cite[Thm~1.5]{AKSV14} proved $\ex(n,\{K_{2,t},C_k\})\sim\sqrt{t-1}\,(n/2)^{3/2}$ for odd $k\ge5$; with $t=3$, $k=5$ this is $\frac12n^{3/2}$. They show that extremal graphs are near-bipartite; the matching lower bound comes from bipartite $K_{2,3}$-free graphs, which contain no $C_5$ and no bowtie. Ergemlidze, Gy\H{o}ri and Methuku~\cite[Thm~3]{EGM19} prove the same asymptotic for the larger family that forbids only induced copies of $K_{2,t}$, and their proof (Section~4.2) gives $\ex(n,\{C_5,K_{2,3}\})\le\frac12n^{3/2}+O(n)$. The orders in Theorem~\ref{thm:even} were stated on the \emph{Erd\H{o}s Problem a Day} blog~\cite{EPAD} in July 2026. We include proofs because they are short, and because the consequence for \#614 does not seem to have been recorded.
+\end{remark}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1$, $\ex(n,\mathcal F_3)\le\frac12n^{3/2}+\frac52n+4\sqrt n$. If $q$ is an odd prime power and $n=q^2-1$, then $\ex(n,\mathcal F_3)\ge\frac12 n\sqrt{n+1}$. Consequently, for all $n$,
+\[
+\ex(n,\mathcal F_3)=\tfrac12n^{3/2}+O(n^{1.2625})\quad\text{and}\quad f(n,3)=\binom n2-\tfrac12n^{3/2}+O(n^{1.2625}).
+\]
+\end{theorem}
+
+The constant $\frac12$ is the same as for $\ex(n,C_4)$, so $f(n,3)-f(n,2)=o(n^{3/2})$. The constant is also what one expects from bipartite graphs: a bipartite graph is $\mathcal F_3$-free exactly when it is $K_{2,3}$-free, and our extremal examples are of this kind. Erd\H{o}s and Simonovits~\cite{ES82} proved the analogous statement $\ex(n,\{C_4,C_5\})=(\frac1{2\sqrt2}+o(1))n^{3/2}$, where again the bipartite ($C_4$-free) construction is optimal. Our upper bound follows their argument.
+
+\begin{theorem}\label{thm:even}
+Let $k=2\ell-2$ with $\ell\ge2$. Then $\ex(n,\mathcal F_k)=O(n^{1+1/\ell})$, so $f(n,k)=\binom n2-O(n^{1+1/\ell})$. For $\ell\in\{2,3,5\}$ this is sharp: $f(n,k)=\binom n2-\Theta(n^{1+1/\ell})$. In particular $f(n,4)=\binom n2-\Theta(n^{4/3})$ and $f(n,8)=\binom n2-\Theta(n^{6/5})$.
+\end{theorem}
+
+\section{Proof of the upper bound in Theorem~\ref{thm:main}}
+Let $G$ be $\mathcal F_3$-free with $n$ vertices, $e$ edges and degrees $d_v$. Write $N(v)$ for the neighbourhood of $v$ and $N_2(v)$ for the set of vertices at distance exactly $2$ from $v$; $\operatorname{cd}(x,y)=|N(x)\cap N(y)|$ is the codegree.
+
+\emph{(a) Codegrees.} Since $G$ is $K_{2,3}$-free, $\operatorname{cd}(x,y)\le2$ for all $x\ne y$. Hence $\sum_v\binom{d_v}2=\sum_{\{x,y\}}\operatorname{cd}(x,y)\le n(n-1)$, so $\sum_v d_v^2\le 2n^2+2e$.
+
+\emph{(b) Neighbourhoods.} The bowtie-freeness says that $G[N(v)]$ has no two disjoint edges. Hence $G[N(v)]$ is a star or a triangle plus isolated vertices, and $e(G[N(v)])\le d_v+2$.
+
+\emph{(c) Second neighbourhoods.} Let $s(u)=\sum_{x\in N(u)}d_x$. Counting paths $u\,x\,w$ with $w\ne u$ by their endpoint $w$, which lies in $N(u)\cup N_2(u)$,
+\[
+s(u)-d_u=\sum_{w\in N(u)}\operatorname{cd}(u,w)+\sum_{w\in N_2(u)}\operatorname{cd}(u,w)\le 2e(G[N(u)])+2|N_2(u)|\le 2d_u+4+2|N_2(u)|.
+\]
+
+\emph{(d) The $C_5$ condition.} Let $uv$ be an edge and $w\in N_2(u)\cap N_2(v)$. Pick $a\in N(u)\cap N(w)$ and $b\in N(v)\cap N(w)$. Then $a\ne v$ and $b\ne u$, since $w$ is not adjacent to $u$ or $v$. If $a\ne b$, then $w\,a\,u\,v\,b$ is a $5$-cycle. Hence $a=b$, so $w$ is a neighbour of some common neighbour $a$ of $u$ and $v$, and
+\[
+|N_2(u)|+|N_2(v)|\le n+|N_2(u)\cap N_2(v)|\le n+T(uv),\qquad T(uv):=\sum_{a\in N(u)\cap N(v)}d_a.
+\]
+
+\emph{(e) Summing over edges.} The sum $\sum_{uv\in E}(s(u)+s(v))=\sum_u d_u s(u)$ is the number of walks of length $3$, so by the Blakley--Roy inequality~\cite{BR65} it is at least $n(2e/n)^3$. On the other hand, by (c) and (d),
+\[
+\sum_{uv\in E}\big(s(u)+s(v)\big)\le\sum_{uv\in E}\Big(3(d_u+d_v)+8+2n+2T(uv)\Big)=3\sum_v d_v^2+8e+2ne+2\sum_a d_a\,e(G[N(a)]).
+\]
+By (b) the last sum is at most $\sum_a d_a(d_a+2)$. Using (a),
+\[
+\frac{8e^3}{n^2}\le 2ne+5\sum_vd_v^2+16e\le 2ne+10n^2+26e.
+\]
+If $e\ge\frac12n^{3/2}$ this gives $e^2\le\frac14n^3+\frac{13}4n^2+\frac52n^{5/2}$, hence $e\le\frac12n^{3/2}\big(1+10n^{-1/2}+13n^{-1}\big)^{1/2}\le\frac12n^{3/2}+\frac52n+4\sqrt n$. \qed
+
+\section{The lower bound}
+Let $q$ be an odd prime power and $\mathcal H=\{1,-1\}\le\mathbb F_q^\times$. F\"uredi's graph $\Phi_q$~\cite{Fu96} has vertex set $(\mathbb F_q^2\setminus\{0\})/\mathcal H$, which has $N=(q^2-1)/2$ elements, and $x\sim y$ if and only if $x\cdot y\in\mathcal H$. This is well defined, and it may produce loops. For distinct classes $x,y$, a common neighbour $z$ solves one of the four linear systems $x\cdot z=\varepsilon_1$, $y\cdot z=\varepsilon_2$ with $\varepsilon_i=\pm1$. If $x,y$ are linearly independent, each system has exactly one solution, and $z$, $-z$ solve opposite systems. If they are dependent, there is no solution, since $y=\lambda x$ with $\lambda\ne\pm1$. So any two classes have at most $2$ common neighbours, counting a class as its own neighbour when it has a loop. Every class has exactly $q$ neighbours in this sense.
+
+Let $D_q$ be the bipartite double cover: vertex set $\Phi_q\times\{0,1\}$, with $(x,0)\sim(y,1)$ if and only if $x\cdot y\in\mathcal H$ (loops become edges $(x,0)(x,1)$). Then $D_q$ has $n=q^2-1$ vertices and $Nq=\frac12q(q^2-1)=\frac12n\sqrt{n+1}$ edges. Two vertices on the same side have at most $2$ common neighbours, so $D_q$ is $K_{2,3}$-free. It has no odd cycles, so it contains no $C_5$ and no bowtie. Hence $D_q$ is $\mathcal F_3$-free.
+
+For general $n$, let $q$ be the largest prime with $q^2-1\le n$; by Baker--Harman--Pintz~\cite{BHP01}, $q\ge\sqrt n-O(n^{0.2625})$. Adding isolated vertices to $D_q$ gives $\ex(n,\mathcal F_3)\ge\frac12q^3-O(q)=\frac12n^{3/2}-O(n^{1.2625})$. \qed
+
+\section{Proof of Theorem~\ref{thm:even}}
+Let $k=2\ell-2$. The cycle $C_{2\ell}$ has $k+2$ vertices and minimum degree $2$, so $C_{2\ell}\in\mathcal F_k$ and $\ex(n,\mathcal F_k)\le\ex(n,C_{2\ell})=O(n^{1+1/\ell})$ by Bondy--Simonovits~\cite{BS74}. Conversely, any graph of minimum degree $\ge2$ on $m$ vertices contains a cycle of length at most $m$. So every graph of girth greater than $k+2=2\ell$ is $\mathcal F_k$-free. For $\ell=2,3,5$, incidence graphs of projective planes, generalised quadrangles and generalised hexagons have girth $6,8,12>2\ell$ and $\Theta(n^{1+1/\ell})$ edges~\cite{Be66}. \qed
+
+\begin{remark}
+For odd $k=2\ell-1\ge5$, the same girth argument gives $\ex(n,\mathcal F_k)=\Omega(n^{1+1/\ell})$ for $\ell\in\{3,5\}$, since girth $>2\ell+1$ suffices. A matching upper bound would need a $(2\ell+1)$-vertex member of $\mathcal F_k$ with Tur\'an number $O(n^{1+1/\ell})$, for example a suitable theta graph. We leave this open.
+\end{remark}
+
+\section{Exact values for small \texorpdfstring{$n$}{n}}
+We computed $\ex(n,\mathcal F_3)$ by SAT. There is one variable per edge, and one clause for each copy of $C_5$, $K_{2,3}$ and $B$. A sequential-counter encoding imposes $e\ge t$, and the lexicographic row-ordering symmetry breaking of Codish et al.~\cite{CMPS19} prunes isomorphic copies; the solver is CaDiCaL. Every reported optimum comes with a witness graph, re-checked by brute force over all $5$-sets. For $n\le10$ the values were confirmed again without symmetry breaking. The largest case, $n=18$, took about 25 minutes on a laptop. Neither sequence below is in the OEIS (searched 4 Dec 2026).
+
+\begin{table}[h]\small
+\begin{tabular}{@{}r|cccccccccccccccccc@{}}
+\toprule
+$n$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\\midrule
+$\ex(n,\mathcal F_3)$ & 0&1&3&6&7&8&10&13&14&16&18&21&24&28&29&32&35&39\\
+$f(n,3)$ & 0&0&0&0&3&7&11&15&22&29&37&45&54&63&76&88&101&114\\\bottomrule
+\end{tabular}
+\end{table}
+
+For $n\le12$ every witness the solver returned contains triangles; for example, for $n=8$ it is two $K_4$'s joined by an edge. From $n=13$ on, every witness is bipartite: $K_{2,3}$-free graphs that contain $4$-cycles. For $n=14$ the witness is the non-incidence graph of the Fano plane (point $p$ joined to line $L$ when $p\notin L$), which is $4$-regular with $28$ edges; two points miss exactly two common lines, so it has no $K_{2,3}$. For $n=18$ the witness has $39$ edges and degrees $5^64^{12}$. Theorem~\ref{thm:main} predicts that bipartite graphs of this kind dominate for large $n$.
+
+\subsection*{Author contributions}
+Claude (Opus 5.5, Anthropic) did the literature search, wrote the proofs and the code, ran the computations and wrote this text. Pravar Kataria started and directed the project.
+
+\begin{thebibliography}{99}
+\bibitem{BHP01} R.~C.~Baker, G.~Harman, J.~Pintz, The difference between consecutive primes, II, \emph{Proc.\ London Math.\ Soc.} 83 (2001) 532--562.
+\bibitem{Be66} C.~T.~Benson, Minimal regular graphs of girths eight and twelve, \emph{Canad.\ J.\ Math.} 18 (1966) 1091--1094.
+\bibitem{BR65} G.~R.~Blakley, P.~Roy, A H\"older type inequality for symmetric matrices with nonnegative entries, \emph{Proc.\ Amer.\ Math.\ Soc.} 16 (1965) 1244--1245.
+\bibitem{BS74} J.~A.~Bondy, M.~Simonovits, Cycles of even length in graphs, \emph{J.\ Combin.\ Theory Ser.\ B} 16 (1974) 97--105.
+\bibitem{CMPS19} M.~Codish, A.~Miller, P.~Prosser, P.~J.~Stuckey, Constraints for symmetry breaking in graph representation, \emph{Constraints} 24 (2019) 1--24.
+\bibitem{EP614} T.~F.~Bloom, Erd\H{o}s Problem \#614, \url{https://www.erdosproblems.com/614}, accessed 4 December 2026.
+\bibitem{ES82} P.~Erd\H{o}s, M.~Simonovits, Compactness results in extremal graph theory, \emph{Combinatorica} 2 (1982) 275--288.
+\bibitem{AKSV14} P.~Allen, P.~Keevash, B.~Sudakov, J.~Verstra\"ete, Tur\'an numbers of bipartite graphs plus an odd cycle, \emph{J.\ Combin.\ Theory Ser.\ B} 106 (2014) 134--162. arXiv:1210.3805.
+\bibitem{EGM19} B.~Ergemlidze, E.~Gy\H{o}ri, A.~Methuku, Tur\'an number of an induced complete bipartite graph plus an odd cycle, \emph{Combin.\ Probab.\ Comput.} 28 (2019) 241--252. arXiv:1707.06482.
+\bibitem{EPAD} \emph{Erd\H{o}s Problem a Day}, entry for \#614, 27 July 2026, erdosproblemaday.com.
+\bibitem{ERSS96} P.~Erd\H{o}s, T.~J.~Reid, R.~H.~Schelp, W.~Staton, Sizes of graphs with induced subgraphs of large maximum degree, \emph{Discrete Math.} 158 (1996) 283--286.
+\bibitem{FRS97} R.~J.~Faudree, C.~C.~Rousseau, R.~H.~Schelp, Problems in graph theory from Memphis, in: R.~L.~Graham, J.~Ne\v{s}et\v{r}il (eds.), \emph{The Mathematics of Paul Erd\H{o}s II}, Springer, Berlin, 1997, pp.~7--26.
+\bibitem{Ko26} B.~L.~Koch, Exact values near the diagonal in Erd\H{o}s Problem 614, preprint, Zenodo, 24 November 2026, doi:10.5281/zenodo.24507081.
+\bibitem{PT02} O.~Pikhurko, A.~Thomason, Disjoint subgraphs of large maximum degree, \emph{Discrete Math.} 248 (2002) 125--141.
+\bibitem{Fu96} Z.~F\"uredi, New asymptotics for bipartite Tur\'an numbers, \emph{J.\ Combin.\ Theory Ser.\ A} 75 (1996) 141--144.
+\bibitem{TM26} Q.~Tang (with Ma), forum post on Erd\H{o}s Problem \#614, 7 January 2026, and the note at github.com/QuanyuTang/erdos-614-turan-reduction.
+\end{thebibliography}
+\end{document}

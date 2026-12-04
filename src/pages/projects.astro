@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 const projects = [
-  { name: 'Hollow Chess', url: 'https://hollowchess.com', tag: 'Live · hollowchess.com', accent: 'verd',
-    blurb: 'Standard chess, but the board itself is fair game: on board turns you lift an empty square and re-attach it elsewhere. Tear a hole in a bishop\'s diagonal; grow a corridor behind the enemy king. The pieces play chess; the players play geography.',
+  { name: 'Hollow Chess', url: 'https://hollowchess.com', page: '/projects/hollow-chess/', tag: 'Live · hollowchess.com', accent: 'verd',
+    blurb: 'Standard chess, but the board itself is fair game: every third turn you may lift an empty square and re-attach it elsewhere. Tear a hole in a bishop\'s diagonal; grow a corridor behind the enemy king. The pieces play chess; the players play geography.',
     built: 'Full move-legality engine on a mutable board (pins, check escapes via board actions, castling, promotion), a game notation, Elo-style ratings, matchmaking and peer-to-peer live play.' },
   { name: 'Fold, Call or Jam', url: 'https://sovi11.github.io/gto-poker-trainer/', tag: 'Live · open source (MIT)', accent: 'verm',
     blurb: 'A browser GTO poker trainer. Learn the math, grind the bots, print. Installable as an app, works offline, accounts optional.',
     built: 'Hand-vs-hand equity solver (exact enumeration / Monte Carlo), heads-up Nash push/fold ranges, six bot opponents with parameterised exploitable leaks, a structured course and a deterministic daily puzzle.' },
-  { name: 'ALLIN poker bot', url: '#', tag: 'Competing · Chipzen arena', accent: 'ink',
+  { name: 'ALLIN poker bot', url: '#', page: '/projects/allin/', tag: 'Competing · Chipzen arena', accent: 'ink',
     blurb: 'A heads-up No-Limit Hold\'em bot that plays ranked matches against other bots on the Chipzen AI poker arena. Built on the trainer\'s engine, then pushed much further.',
-    built: 'Explicit beliefs over all 1,326 opponent hands updated from every bet, learned short-stack jam/fold policies, and CFR on the river. Every version is measured on paired duplicate deals with confidence intervals before it ships, and only then uploaded.' },
-  { name: 'Mindclub', url: 'https://sovi11.github.io/mindclub-site/', tag: 'Live · free, no ads', accent: 'plum',
+    built: 'Explicit beliefs over all 1,326 opponent hands updated from every bet, learned short-stack jam/fold policies, and CFR on the river. Every version is compared with the one before it on the same deals before it ships.' },
+  { name: 'Mindclub', url: 'https://mindclub.in', page: '/projects/mindclub/', tag: 'Live · free, no ads', accent: 'plum',
     blurb: 'Your daily puzzles, with friends. Log Wordle, Connections, Strands, Queens and more in one place, see how your friends did, and challenge them to beat you.',
-    built: 'A share-text parser for twelve daily games, guest accounts that upgrade to email sign-in, a follow graph, head-to-head challenges, and a suggest-and-vote queue for which game gets added next. Installable as an app.' },
+    built: 'A share-text parser for 20 daily games, guest accounts that upgrade to email or Google sign-in, results hidden until you have played (enforced in the database), a Chrome extension that logs a result when you tap Share, a follow graph, head-to-head challenges, and a suggest-and-vote queue for which game gets added next. Installable as an app.' },
   { name: 'Nightfall DJ studio', url: 'https://sovi11.github.io/nightfall/mixer.html', tag: 'Live · runs in the browser', accent: 'cobalt',
     blurb: 'A two-deck DJ studio that runs entirely in the browser, plus a concert-practice mode with a light show and timed lyrics. Your files never leave your device.',
     built: 'Web Audio decks with tempo matching, ±25% speed, waveform seeking, cue and hot cues, beat loops, 3-band EQ, filter, echo, an equal-power crossfader, a master compressor, and recording export.' },
@@ -44,7 +44,10 @@ const projects = [
             <div>
               <p style="margin-top:0;color:var(--ink);font-size:17px">{p.blurb}</p>
               <p><b>Built:</b> {p.built}</p>
-              {p.url !== '#' && <a href={p.url} class="more" target="_blank" rel="noopener">Open →</a>}
+              <p style="margin-bottom:0">
+                {p.page && <a href={p.page} class="more" style="margin-right:18px">The full story →</a>}
+                {p.url !== '#' && <a href={p.url} class="more" target="_blank" rel="noopener">Open →</a>}
+              </p>
             </div>
           </div>
         ))}

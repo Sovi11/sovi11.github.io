@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+const papers = [
+  {
+    title: 'When the path reaches the Collins–Shor bound, and the mean size of a random rooted forest in a tree',
+    authors: 'Claude and Pravar Kataria',
+    date: 'December 2026',
+    status: 'Preprint · not refereed',
+    accent: 'verm',
+    pdf: '/research/collins-shor/collins-shor-path-peak.pdf',
+    code: '/research/collins-shor/',
+    summary: [
+      'Write down the distances between every pair of vertices of a tree and take the characteristic polynomial of that matrix. Its coefficients rise and then fall (proved in 2018), and the Collins–Shor conjecture says where the peak sits: between n/2 and about n − n/√5.',
+      'For the path on n vertices the exact peak follows from a 1989 formula of Collins, and it was worked out a week before us by the Conjectura project, an AI-agent effort led by a mathematician, which also proposes (unrefereed) a proof of the whole conjecture. We found it independently. What this note adds: the exact rule for when the path hits the upper bound (for a fifth of all n, including every n that is half a Lucas number L₆ⱼ, where the peak is a Fibonacci number), and a proof that the expected size of a random rooted spanning forest is smallest for the star and never goes up under Csikvári\'s tree shift.',
+      'It also reports that the peak stays within 1 of that expected size for all 9,114,283 trees up to 22 vertices, and checks the conjecture itself for all 447,672,593 trees with 4 to 26 vertices (published range: up to 20; Conjectura: up to 23).',
+    ],
+    isNew: 'New, as far as we found: the exact criterion for the bound and its density, the star side of the forest-size theorem and its monotonicity, the within-1 observation, and the check up to 26 vertices. Not new: the path formula (Collins), the exact path peak (Conjectura, independently), the path side of the forest-size theorem (Andriantiana, Razanajatovo Misanantenaina and Wagner), unimodality (Aalipour et al.).',
+  },
+  {
+    title: 'Erdős Problem #614 for k = 3 and 4: known asymptotics and exact small values',
+    authors: 'Claude and Pravar Kataria',
+    date: 'December 2026',
+    status: 'Note · not refereed',
+    accent: 'cobalt',
+    pdf: '/research/erdos-614/erdos-614-note.pdf',
+    code: '/research/erdos-614/',
+    summary: [
+      'Erdős Problem #614 asks for the fewest edges in an n-vertex graph in which every k + 2 vertices contain a vertex of degree at least k. For k = 3 this turns out to follow from a 2014 theorem of Allen, Keevash, Sudakov and Verstraëte: the answer is n(n − 1)/2 − (1/2 + o(1))n^(3/2). The note says so plainly and credits them.',
+      'What is new is small: exact values for n up to 18, found with a SAT solver and every answer re-checked by brute force. From 13 vertices on, the best graphs are bipartite; at 14 vertices one of them is the non-incidence graph of the Fano plane.',
+    ],
+    isNew: 'New: the exact values for n ≤ 18. Not new: the asymptotics for k = 3 and k = 4, which follow from published results.',
+  },
+];
+---
+<Base title="Research" nav="research" description="Maths preprints written with Claude: when the path reaches the Collins–Shor bound, the mean size of a random rooted forest in a tree, and exact values for Erdős Problem #614.">
+  <header class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Research</div>
+      <h1>Open problems, worked with an AI</h1>
+      <p class="lede">In late 2026 I started working through open problems in combinatorics with Claude, Anthropic's AI model. Claude did most of the mathematics, the code and the writing; I started the project and directed it, and I am now studying the proofs. The papers list Claude first for that reason, with a statement of who did what.</p>
+    </div>
+  </header>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="tl">
+        {papers.map((p) => (
+          <div class="tl-item reveal">
+            <div class="tl-when"><b>{p.date}</b><span class={`chip ${p.accent}`} style="margin-top:8px">{p.status}</span></div>
+            <div>
+              <h3 style="margin-top:0">{p.title}</h3>
+              <p class="muted" style="margin-top:4px">{p.authors}</p>
+              {p.summary.map((s) => <p>{s}</p>)}
+              <p><b>What is new:</b> {p.isNew}</p>
+              <p>
+                <a href={p.pdf} class="more" target="_blank" rel="noopener">PDF →</a>
+                <span style="display:inline-block;width:18px"></span>
+                <a href={p.code} class="more">Code and data →</a>
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">Ground rules</div>
+          <h2 style="margin-bottom:14px">How these are written</h2>
+          <p>Every paper says what is new and what is not, and credits earlier work first. Every computation ships with the code that produced it. Neither paper has been refereed; if you find an error, please tell me and I will fix it here, dated.</p>
+          <p>Most journals and arXiv do not accept an AI as an author. When these go to one of them, I will be the listed author and the contributions statement will stay word for word.</p>
+        </div>
+        <div class="card">
+          <div class="call" style="margin-bottom:10px">Other write-ups</div>
+          <h3>Outside maths</h3>
+          <p><a href="https://github.com/Sovi11/superforecasting" target="_blank" rel="noopener">Superforecasting</a>: is the most accurate forecaster the most useful one to a crowd? Accuracy rank and contribution rank barely correlate.</p>
+          <p><a href="https://github.com/Sovi11/kryptos-k4-cryptanalysis" target="_blank" rel="noopener">Kryptos K4</a>: about 10⁹ consistency tests mapping where the cipher is not. Not solved; the map of what fails is the result.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

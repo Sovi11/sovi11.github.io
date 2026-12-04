@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   /** which nav item is current */
-  nav?: 'library' | 'work' | 'writing' | 'life' | 'about' | 'projects' | 'search';
+  nav?: 'library' | 'work' | 'writing' | 'life' | 'about' | 'projects' | 'research' | 'search';
 }
 const {
   title,
@@ -45,6 +45,7 @@ const cur = (k: string) => (nav === k ? { 'aria-current': 'page' } : {});
         <li><a href="/library/" {...cur('library')}>Library</a></li>
         <li><a href="/writing/" {...cur('writing')}>Writing</a></li>
         <li><a href="/projects/" {...cur('projects')}>Projects</a></li>
+        <li><a href="/research/" {...cur('research')}>Research</a></li>
         <li><a href="/#work" {...cur('work')}>Work</a></li>
         <li><a href="/#life" {...cur('life')}>Life</a></li>
         <li><a href="/about/" {...cur('about')}>About</a></li>

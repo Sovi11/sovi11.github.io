@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+const hard = [
+  ['Legality on a board that changes shape', 'The board is a set of squares plus a map of pieces, so it can grow in any direction. Every candidate action, piece move or square move, is tried on a copy of the position and thrown out if it leaves your king attacked. So pins are real, a square move can block a check, and it is only mate if no move of either kind saves you.'],
+  ['Too many options', 'A board turn offers around 1,200 square moves, next to about 35 piece moves. The bot\'s alpha-beta search keeps only the most promising ones. Puzzles can\'t take that shortcut, so a full-width solver proves each one has exactly one winning move at every turn.'],
+  ['A notation', 'Chess notation can\'t say "a square moved", so I added one operator: e5>c9 means the empty square e5 moved to c9.'],
+  ['Ratings and live play', 'Ratings are Elo, starting at 500. Ranked matchmaking looks for a human within 250 points for 30 seconds, then pairs you from a pool of 31 rated bots. Live games run peer to peer over WebRTC, so moves never touch a server.'],
+];
+---
+<Base title="Hollow Chess" nav="projects" description="Hollow Chess: chess where every third turn you can move a square of the board. What it is, what was hard to build, and where to play it.">
+  <header class="page-hero">
+    <div class="wrap">
+      <a href="/projects/" class="back">← Projects</a>
+      <div class="big" style="margin-top:22px;color:var(--verd)">♞ ▢</div>
+      <h1>Hollow Chess</h1>
+      <p class="lede">Chess where every third turn you can move a square of the board.</p>
+      <div class="hero-actions" style="margin-top:22px">
+        <a href="https://hollowchess.com" class="btn solid" target="_blank" rel="noopener">Play at hollowchess.com →</a>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:14px">Free, runs in the browser, installs as an app. No account needed to start.</p>
+    </div>
+  </header>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">What it is</div>
+          <h2 style="margin-bottom:14px">The pieces play chess; the players play geography</h2>
+          <p>Standard chess, but the board itself is fair game. Every third turn of the game is a board turn. On it you can move a piece, or lift an empty square and put it down anywhere it touches the board along an edge. The place it came from becomes a hole.</p>
+          <p>Rooks, bishops and queens can't cross a hole. Knights can jump one but must land on a real square. Tear a hole in a bishop's diagonal; grow a corridor behind the enemy king. Checkmate is still the only way to win, but on a board turn you can answer a check by cutting the attacker's line. Pawns promote at the edge of the world, wherever that now is.</p>
+          <p>You can play bots, ranked games, a friend from one link, or two people on one screen. There is a daily puzzle and over 150 rated puzzles.</p>
+        </div>
+        <div class="card">
+          <div class="call" style="margin-bottom:10px">Status</div>
+          <p style="margin-top:0">Live at <a href="https://hollowchess.com" target="_blank" rel="noopener">hollowchess.com</a> since August 2026. The first version, called Wildcard Chess, went up in June 2026.</p>
+          <p>An Android app is built; the Play Store release is in progress.</p>
+          <p>Busiest day so far: 22 November 2026, with 144 games started.</p>
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="/img/projects/hc-game-desktop.webp" alt="A Hollow Chess game on a board turn" loading="lazy" width="1280" height="800" /><figcaption>A board turn. Black has moved the d5 square out to i5, leaving a hole that blocks White's bishop on c4 from f7.</figcaption></figure>
+        <figure><img src="/img/projects/hc-lift-desktop.webp" alt="The starter puzzle with a lifted square" loading="lazy" width="1280" height="800" /><figcaption>The starter puzzle, mate in one. A square has been lifted; the dashed spots show where it can go. Holes are hatched.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="eyebrow">Under the hood</div>
+      <h2 style="margin-bottom:12px">What was hard to build</h2>
+      <div class="list">
+        {hard.map(([h, p], i) => (
+          <div class="row reveal">
+            <span class="date">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 style="font-size:18px">{h}</h3><p>{p}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="eyebrow">On a phone</div>
+      <div class="shots phones">
+        <figure><img src="/img/projects/hc-landing-mobile.webp" alt="Hollow Chess first-visit screen on a phone" loading="lazy" /><figcaption>What a first-time visitor sees: a one-line pitch and a tiny board where moving one square gives checkmate.</figcaption></figure>
+        <figure><img src="/img/projects/hc-game-mobile.webp" alt="The same game position on a phone" loading="lazy" /><figcaption>The same game on a phone, with the thumb-sized action bar.</figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:14px">Screenshots from the live site, 4 December 2026 (v121). The game position was set up for the picture in two-player mode.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+const PLAY = 'https://sovi11.github.io/gto-poker-trainer/?play=allin-v2';
+const early = [
+  { v: 'Original', date: '18 Oct 2026', status: 'Live, retired 26 Oct', src: 'allin-original',
+    changed: 'Built on the trainer\'s engine. It keeps a weighted belief over all 1,326 opponent hands and updates it after every action. Preflop uses opening ranges and push/fold charts at 10 big blinds or less; flop and turn use Monte Carlo equity against the current belief; on the river it solves a small betting tree with CFR (three bet sizes, sampled hands).',
+    tested: '10,000 duplicate-deal hands against the trainer\'s six practice bots and four simple test policies at four stack depths. Six of ten results were positive with intervals above zero; the other four, including the trainer\'s GTO-style bot, were inconclusive.' },
+  { v: 'Hybrid', date: '19 Oct 2026', status: 'Uploaded, Season 11', src: 'allin-hybrid',
+    changed: 'Trained models for short stacks: Monte Carlo equities for all 169 starting-hand classes, and CFR+ jam/fold policies at 15 stack depths from 1 to 20 big blinds. Deeper play stayed as in the original. A small postflop network and a flop/turn search were built and left switched off.',
+    tested: 'Against the frozen original: +6.0 bb/100 at 30 big blinds (interval +1.2 to +10.8) and +7.3 at 20 (+3.6 to +11.1), 16,000 hands each. In 200 elimination matches it won 108, but that interval included 50%, so better match results were not proven.' },
+  { v: 'v2', date: '24 Oct 2026', status: 'Uploaded, retired 27 Oct', src: 'allin-v2',
+    changed: 'A river safety guard. A CFR solve stopped after a fixed number of iterations keeps a little leftover randomness, and in testing the old bot could fold a royal flush to a bet. The guard checks every hand the opponent could hold and turns a fold into a call when nothing beats us.',
+    tested: 'Regression tests reproduced the old failures and confirmed the fix. On 10,000 ordinary hands the difference from Hybrid was exactly zero, as expected for a guard that only fires in rare spots.' },
+];
+const later = [
+  ['v3', '26 Oct', 'Uploaded, Season 12', 'Two corrections: the belief update had been misreading raise sizes, and river calls are now decided by exact expected value.', '+6.8, +3.1 and +3.0 bb/100 over v2 at three depths; all intervals included zero.'],
+  ['v4 candidate', '27 Oct', 'Not uploaded', 'Preflop pricing from the trained hand rankings, simpler flop and turn sizing, CFR+ on the river.', 'Won 63% of 256 simulated matches against v3 (interval 51% to 75%); each change alone was inconclusive.'],
+  ['v5', '27 Oct', 'Uploaded', 'Built on the v4 candidate, plus an opponent model that adapts to how each opponent plays.', 'An independent check could not separate it from v2 and recommended keeping v2. I shipped v5 anyway; that was a judgement call, not a measured win.'],
+  ['v5.1', '29 Oct', 'Uploaded', 'Fixes for river mistakes seen in v5\'s first live matches.', 'No gain proven in simulation; replaying the problem hands showed most of them fixed.'],
+  ['v6, v6.1', '8–9 Nov', 'v6 uploaded', 'Support for 3 to 6 player tables, for the arena\'s daily 6-max sit & go events. Heads-up play unchanged.', 'Local sit & go simulator: better in two of three test fields, worse in the third, which v6.1 then fixed.'],
+  ['v7 to v7.4', '10–12 Nov', 'v7, v7.2–v7.4 uploaded', 'Heads-up frequency adjustments; 6-max all-in pricing over real side pots and tournament equity (ICM); a protocol fix for short all-ins.', 'Mostly within noise; one 6-max field improved clearly.'],
+  ['v8 to v8.9', '13–18 Nov', 'v8, v8.3, v8.5, v8.6, v8.9 uploaded', 'New heads-up flop play, a river solve that plays the opponent partly as observed rather than as a perfect player, and 6-max refinements.', 'The river change was the clearest gain of the month: positive against 15 of 17 test opponents on two seeds.'],
+  ['v9.1 to v9.4', '20 Nov–4 Dec', 'v9.1–v9.3 uploaded; v9.4 built', 'All-in calls that maximise the chance of winning the match rather than chips, and tournament-value decisions near the bubble.', 'Advancing from round one of simulated sit & gos rose from 67% to 74% (540 paired events).'],
+];
+const parked = [
+  ['Full-range river solve', 'Solve the river with every hand in both ranges. Measured −1.0 bb/100 against v2 (−5.7 to +3.7) and failed the rule written down in advance.'],
+  ['Self-play blueprint', 'One policy for all four streets trained by self-play. Lost to v3 by 16.6 bb/100: real bots use bet sizes the abstraction never saw.'],
+  ['Turn solver', 'A small turn solve that scores every river card exactly. +1.4 ± 7.8 bb/100 pooled over four runs; a first good seed did not replicate.'],
+  ['About ten November candidates', 'Each compared with the shipped version on the same deals. None beat it.'],
+];
+---
+<Base title="ALLIN poker bot" nav="projects" description="ALLIN, a heads-up No-Limit Hold'em bot for the Chipzen AI arena: every version, what changed, how it was tested, and a table where you can play the public versions.">
+  <header class="page-hero">
+    <div class="wrap">
+      <a href="/projects/" class="back">← Projects</a>
+      <div class="big" style="margin-top:22px;color:var(--verm)">♠ ♥ ♣ ♦</div>
+      <h1>ALLIN, version by version</h1>
+      <p class="lede">A heads-up No-Limit Hold'em bot that plays ranked matches against other bots on the Chipzen AI poker arena, and from v6 on also 6-max sit &amp; gos. It started on the engine of my poker trainer. This page lists every version: what changed, how it was compared with the one before, and the experiments that did not work.</p>
+      <div class="hero-actions" style="margin-top:22px">
+        <a href={PLAY} class="btn solid" target="_blank" rel="noopener">Play against ALLIN →</a>
+        <a href="https://sovi11.github.io/gto-poker-trainer/" class="btn" target="_blank" rel="noopener">The trainer it grew from</a>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:14px">You play the public versions (original, hybrid, v2) in your browser. v3 and later stay private while the bot competes.</p>
+    </div>
+  </header>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="eyebrow">Public source</div>
+      <h2 style="margin-bottom:12px">The first three versions</h2>
+      <p class="lede" style="margin-bottom:10px">Results are in big blinds per 100 hands (bb/100), with 95% intervals. An interval that includes zero means the test could not tell the versions apart.</p>
+      <div class="tl">
+        {early.map((e) => (
+          <div class="tl-item reveal">
+            <div class="tl-when"><b>{e.v}</b>{e.date}<span class="chip ink" style="margin-top:8px">{e.status}</span></div>
+            <div>
+              <p style="margin-top:0"><b>What it does:</b> {e.changed}</p>
+              <p><b>How it was tested:</b> {e.tested}</p>
+              <p class="muted" style="font-size:14px">Source: tag <span class="mono">{e.src}</span> in <a href="https://github.com/Sovi11/gto-poker-trainer" target="_blank" rel="noopener">Sovi11/gto-poker-trainer</a></p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="eyebrow">Private source</div>
+      <h2 style="margin-bottom:12px">v3 to v9.4</h2>
+      <p class="lede" style="margin-bottom:10px">The bot still competes, so these are the ideas, not the details.</p>
+      <div class="list">
+        {later.map(([v, d, s, what, res]) => (
+          <div class="row reveal">
+            <span class="date">{d}</span>
+            <div><h3 style="font-size:18px">{v} <span class="muted" style="font-size:14px;font-weight:400">· {s}</span></h3><p>{what}</p><p class="muted" style="font-size:14.5px">{res}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">What did not work</div>
+          <h2 style="margin-bottom:14px">Parked experiments</h2>
+          {parked.map(([h, p]) => (<p><b>{h}.</b> {p}</p>))}
+        </div>
+        <div class="card">
+          <div class="call" style="margin-bottom:10px">How a version ships</div>
+          <h3>Same cards, both seats</h3>
+          <p>Each candidate plays the current version on duplicate deals: the same shuffled decks from every seat, so most of the luck cancels. Since v8, hands that go all-in before the river are scored by equity rather than the runout. Because match wins are what count, candidates also play paired elimination matches or whole simulated sit &amp; gos. An identical-version control must come out at exactly zero, and important results are rerun on a fresh seed.</p>
+          <p>A version that passes is built as a Linux image, smoke-tested under the arena's limits (half a CPU, 256 MB, two seconds a decision) and uploaded by hand. Several versions shipped with intervals that still included zero; the entries above say which.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

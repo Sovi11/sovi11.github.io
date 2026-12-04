@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+const hard = [
+  ['Every game shares differently', 'Wordle says "3/6". Connections sends a grid of coloured squares, so the parser counts the rows that are all one colour. Strands counts hint bulbs. Queens and Zip share a time. The parser turns each one into a puzzle number, a label and a score where lower always ranks first. When higher is better, like Waffle\'s stars, the score is stored negative. A failed puzzle ranks after every finish.'],
+  ['"Today" depends on where you are', 'Friends live in different time zones, so where it can, the puzzle number decides the day, not the clock. Wordle\'s numbers count days from its launch, so a number means one fixed date for everyone. The Mini prints its date instead, and Globle has no number at all.'],
+  ['No spoilers, enforced by the database', 'Results sit behind Postgres row-level security. A friend\'s score is only returned once you\'ve logged the same game on the same day.'],
+  ['No sign-up to start', 'You can try it as a guest. A guest account upgrades to an email link or Google sign-in and keeps its history.'],
+  ['Logging without pasting', 'A Chrome extension logs your result when you tap Share in the game. It reads the share text on the game page, drops anything that isn\'t a result, and saves it with a key that can only add your own results.'],
+];
+const games = [
+  ['New York Times', 'Wordle, Connections, Strands, the Mini, Pips'],
+  ['LinkedIn', 'Queens, Tango, Zip, Pinpoint, Crossclimb, Mini Sudoku'],
+  ['Others', 'Quordle, Octordle, Waffle, Worldle, Globle, Framed, Nerdle, Krillion, and the Hollow Chess daily'],
+];
+---
+<Base title="Mindclub" nav="projects" description="Mindclub: one scoreboard for your daily puzzles and your friends. Wordle, Connections, Queens and 17 more. What it is and what was hard to build.">
+  <header class="page-hero">
+    <div class="wrap">
+      <a href="/projects/" class="back">← Projects</a>
+      <div class="big" style="margin-top:22px;color:var(--plum)">▦ ▦ ▦</div>
+      <h1>Mindclub</h1>
+      <p class="lede">Your daily puzzles, with friends: one scoreboard for Wordle, Connections, Queens and 17 more.</p>
+      <div class="hero-actions" style="margin-top:22px">
+        <a href="https://mindclub.in" class="btn solid" target="_blank" rel="noopener">Open mindclub.in →</a>
+        <a href="https://chromewebstore.google.com/detail/mindclub/mbjkoedlkpmpnnkhfnbdiopgcekjojam" class="btn" target="_blank" rel="noopener">Chrome extension</a>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:14px">Free, no ads, installable as an app. Live since November 2026.</p>
+    </div>
+  </header>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="two">
+        <div>
+          <div class="eyebrow">What it is</div>
+          <h2 style="margin-bottom:14px">Paste your result, see your friends</h2>
+          <p>Finish Wordle, tap Share, and paste the result into Mindclub. It reads the share text and logs your score. Follow friends by @handle and every game gets a ranked board of who played today's puzzle.</p>
+          <p>A friend's score stays hidden until you've played that puzzle yourself, so nobody spoils it. You can challenge your followers to beat you, keep a streak, earn badges and check the weekly leaderboard. A suggest-and-vote queue decides which game comes next.</p>
+        </div>
+        <div class="card">
+          <div class="call" style="margin-bottom:10px">20 daily games</div>
+          {games.map(([who, list]) => (<p style="margin-top:0"><b>{who}:</b> {list}.</p>))}
+        </div>
+      </div>
+      <div class="shots">
+        <figure><img src="/img/projects/mc-today-desktop.webp" alt="Mindclub Today view with a Wordle ranking" loading="lazy" width="1280" height="800" /><figcaption>The Today view. Wordle is open, showing how you ranked against the people you follow. The names are sample people added for the screenshot.</figcaption></figure>
+        <figure><img src="/img/projects/mc-games-desktop.webp" alt="The list of supported daily games" loading="lazy" width="1280" height="800" /><figcaption>The supported daily games, each with a one-line description.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="eyebrow">Under the hood</div>
+      <h2 style="margin-bottom:12px">What was hard to build</h2>
+      <div class="list">
+        {hard.map(([h, p], i) => (
+          <div class="row reveal">
+            <span class="date">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 style="font-size:18px">{h}</h3><p>{p}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="eyebrow">On a phone</div>
+      <div class="shots phones">
+        <figure><img src="/img/projects/mc-landing-mobile.webp" alt="Mindclub landing page on a phone" loading="lazy" /><figcaption>The landing page: what Mindclub does and sign-in with Google or an email link.</figcaption></figure>
+        <figure><img src="/img/projects/mc-today-mobile.webp" alt="Mindclub Today view on a phone" loading="lazy" /><figcaption>The Today view, with the Paste button for logging a copied result. Sample people again.</figcaption></figure>
+      </div>
+      <p class="muted" style="font-size:14px">Screenshots from the live site, 4 December 2026. An iOS app with a share extension exists as an early prototype; it isn't released.</p>
+    </div>
+  </section>
+</Base>

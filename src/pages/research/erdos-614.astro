@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = '/research/erdos-614/';
+const groups = [
+  { title: 'Note', files: [
+    ['erdos-614-note.pdf', 'The note (PDF).'],
+    ['main.tex', 'LaTeX source.'],
+  ]},
+  { title: 'Exact values by SAT (verify/)', run: 'pip install python-sat networkx && cd verify && python3 ex614.py 12   (rewrites ex614.json for n \u2264 12; run it in a copy)', files: [
+    ['verify/ex614.py', 'Builds the SAT instance for the largest graph with no 5 vertices of minimum degree 2 (one clause per copy of C5, K2,3 and the bowtie), solves it with CaDiCaL, and re-checks every witness by brute force.'],
+    ['verify/extend.py', 'Continues from n = 14 up to a given n, starting each search just above the previous maximum.'],
+    ['verify/ex614.json', 'Results for n ≤ 18: the maximum edge count, f(n,3), and a witness graph for each n.'],
+    ['verify/extend.log', 'Timings for n = 14 to 18.'],
+    ['verify/xcheck.py', 'Independent re-run without symmetry breaking.'],
+    ['verify/xcheck.log', 'Its output: agrees for every n ≤ 10.'],
+    ['verify/furedi.py', 'Builds the Füredi-type graphs used for the lower bound and checks them by brute force for q = 3, 5, 7.'],
+  ]},
+];
+---
+<Base title="Erdős #614: code and data" nav="research" description="Code and data for the note on Erdős Problem #614.">
+  <header class="page-hero">
+    <div class="wrap">
+      <a href="/research/" class="back">← Research</a>
+      <h1 style="margin-top:18px">Code and data</h1>
+      <p class="lede">Everything behind <i>Erdős Problem #614 for k = 3 and 4: known asymptotics and exact small values</i>. Python 3 with python-sat (CaDiCaL) and networkx. n = 18 took about 25 minutes on a laptop.</p>
+    </div>
+  </header>
+  <section class="tight">
+    <div class="wrap">
+      {groups.map((g) => (
+        <div style="margin-bottom:34px">
+          <h2 style="font-size:22px;margin-bottom:8px">{g.title}</h2>
+          {g.run && <p class="mono" style="font-size:13.5px;margin-bottom:10px">{g.run}</p>}
+          <div class="list">
+            {g.files.map(([f, d]) => (
+              <div class="row"><span class="mono" style="font-size:13.5px"><a href={base + f}>{f}</a></span><div><p style="margin:0">{d}</p></div></div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

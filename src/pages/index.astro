@@ -31,7 +31,8 @@ const shelfTitle = (id: string) => shelves.find((s) => s.id === id)?.data.title 
           <div class="now">
             <b>Trading</b><span>Index options — research, execution and the loop between them.</span>
             <b>Learning</b><span>A politics shelf, from zero. Fundamentals &amp; valuation, the other half of markets.</span>
-            <b>Building</b><span><a href="https://hollowchess.com">Hollow Chess</a>, <a href="https://sovi11.github.io/gto-poker-trainer/">Fold Call or Jam</a>, a competition poker bot, <a href="https://sovi11.github.io/mindclub-site/">Mindclub</a> and a <a href="https://sovi11.github.io/nightfall/mixer.html">browser DJ studio</a>. <a href="/projects/">All projects →</a></span>
+            <b>Researching</b><span>Open problems in combinatorics, worked with Claude. <a href="/research/">Two preprints →</a></span>
+            <b>Building</b><span><a href="https://hollowchess.com">Hollow Chess</a>, <a href="https://sovi11.github.io/gto-poker-trainer/">Fold Call or Jam</a>, a competition poker bot, <a href="https://mindclub.in">Mindclub</a> and a <a href="https://sovi11.github.io/nightfall/mixer.html">browser DJ studio</a>. <a href="/projects/">All projects →</a></span>
           </div>
         </div>
         <div class="portrait">
@@ -49,6 +50,41 @@ const shelfTitle = (id: string) => shelves.find((s) => s.id === id)?.data.title 
       </div>
     </div>
   </header>
+
+  <!-- FEATURED -->
+  <section id="featured" class="tight">
+    <div class="wrap">
+      <SectionHead eyebrow="Things I've built" title="Play them"
+        blurb="Three projects you can open right now. Each has a page with the story of how it was built."
+        href="/projects/" cta="All projects" />
+      <div class="cards">
+        <a href="/projects/hollow-chess/" class="card shot reveal">
+          <div class="pic"><img src="/img/projects/hc-game-desktop.webp" alt="A Hollow Chess game where a square has been moved off the board edge, leaving a hole" loading="lazy" /></div>
+          <div class="body">
+            <h3>Hollow Chess</h3>
+            <p>Chess where every third turn you can move a square of the board, and leave a hole behind.</p>
+            <span class="more">The full story</span>
+          </div>
+        </a>
+        <a href="/projects/mindclub/" class="card shot reveal">
+          <div class="pic"><img src="/img/projects/mc-today-desktop.webp" alt="Mindclub Today view ranking friends on Wordle (sample names)" loading="lazy" /></div>
+          <div class="body">
+            <h3>Mindclub</h3>
+            <p>Your daily puzzles, with friends: one scoreboard for Wordle, Connections, Queens and 17 more.</p>
+            <span class="more">The full story</span>
+          </div>
+        </a>
+        <a href="/projects/allin/" class="card shot reveal">
+          <div class="pic"><img src="/img/projects/allin.webp" alt="Heads-up poker table against the ALLIN bot" loading="lazy" /></div>
+          <div class="body">
+            <h3>ALLIN poker bot</h3>
+            <p>My heads-up hold'em bot for the Chipzen arena. Every version, what changed, and a table where you can play it.</p>
+            <span class="more">Versions and play</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- LIBRARY -->
   <section id="library">

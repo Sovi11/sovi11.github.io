@@ -1,0 +1,34 @@
+{
+ "n": 8,
+ "trees": 23,
+ "L": 4,
+ "U": 5,
+ "min_lo": 0.09798040836020405,
+ "min_lo_tree": [
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "min_hi": 1.2636920390275588,
+ "min_hi_tree": [
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "n_flagged": 0,
+ "exact_rechecks": [],
+ "spectrum_sign_failures": 0,
+ "violations_float": null,
+ "sec": 0.0,
+ "verdict": "HOLDS"
+}

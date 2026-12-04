@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = '/research/collins-shor/';
+const groups = [
+  { title: 'Paper', files: [
+    ['collins-shor-path-peak.pdf', 'The preprint (PDF).'],
+    ['main.tex', 'LaTeX source.'],
+  ]},
+  { title: 'Formulas and proofs, checked by computer (verify/)', run: 'cd verify && python3 check.py && python3 star.py && python3 spectral.py 12 && python3 tree_shift.py 10', files: [
+    ['verify/exact.py', 'Exact distance-polynomial coefficients d_k from the determinant, in integer arithmetic (sympy).'],
+    ['verify/formulas.py', 'Closed forms for the path, the star and double stars, and the exact path-peak formula.'],
+    ['verify/check.py', 'Checks the closed forms against exact determinants, and the path-peak formula for every n up to 2000.'],
+    ['verify/star.py', 'The star case (Collins’ theorem), checked symbolically.'],
+    ['verify/spectral.py', 'The spectral quantity M(T) and the peak for every tree on n vertices.'],
+    ['verify/spectral2.py', 'Driver for the spectral conjecture check over all trees with n ≤ 18.'],
+    ['verify/spectral2.log', 'Output of that run.'],
+    ['verify/spectral_6_18.json', 'Per-n summary: smallest and largest gap between the peak and M(T), and the extreme trees.'],
+    ['verify/spectral_19_22.json', 'The same for n = 19 to 22 (8,909,281 trees).'],
+    ['verify/spectral_19_22.log', 'Output of that run.'],
+    ['verify/tree_shift.py', 'Theorem 4.3 check: applies every generalized tree shift to every tree on n vertices and confirms M never increases.'],
+    ['verify/tree_shift_13_15.log', 'Output for n = 13, 14, 15 (159,138 shifts at n = 15).'],
+    ['verify/shift_identity.py', 'Checks the identity Z_T \u2212 Z_T\u2032 = u_A u_B Z(P_k) exactly, in sympy, on random tree shifts.'],
+  ]},
+  { title: 'The Collins–Shor check for all trees with 4 ≤ n ≤ 26 (trees/)', run: 'cd trees && python3 cs_peak.py 20', files: [
+    ['trees/cs_peak.py', 'Enumerates every tree on n vertices and tests both bounds of the conjecture; near-ties are re-checked exactly.'],
+    ...Array.from({ length: 23 }, (_, i) => [`trees/cs_peak_${i + 4}.json`, `Result for n = ${i + 4}: number of trees, smallest margins and the trees attaining them.`]),
+  ]},
+];
+---
+<Base title="Collins–Shor: code and data" nav="research" description="Code and data for the preprint on the peak of the distance polynomial of a path.">
+  <header class="page-hero">
+    <div class="wrap">
+      <a href="/research/" class="back">← Research</a>
+      <h1 style="margin-top:18px">Code and data</h1>
+      <p class="lede">Everything behind <i>When the path reaches the Collins–Shor bound, and the mean size of a random rooted forest in a tree</i>. Python 3 with networkx, numpy and sympy. The n = 26 run took about four hours on a laptop.</p>
+    </div>
+  </header>
+  <section class="tight">
+    <div class="wrap">
+      {groups.map((g) => (
+        <div style="margin-bottom:34px">
+          <h2 style="font-size:22px;margin-bottom:8px">{g.title}</h2>
+          {g.run && <p class="mono" style="font-size:13.5px;margin-bottom:10px">{g.run}</p>}
+          <div class="list">
+            {g.files.map(([f, d]) => (
+              <div class="row"><span class="mono" style="font-size:13.5px"><a href={base + f}>{f}</a></span><div><p style="margin:0">{d}</p></div></div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
